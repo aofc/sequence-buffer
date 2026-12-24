@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sequence-buffer"
+version = "0.1.0"
+description = "Streaming sequence buffers: recognise nested, delimited sequences in a character stream (LLM tokens, text, JSON, SSML)."
+readme = "README.md"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "aofc" }]
+keywords = ["streaming", "parser", "buffer", "llm", "tokens", "ssml", "json", "tts"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/aofc/sequence-buffer"
+Issues = "https://github.com/aofc/sequence-buffer/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sequence_buffer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
